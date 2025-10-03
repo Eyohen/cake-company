@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+import { Route, Routes, Navigate } from 'react-router-dom'
+import Home from './pages/Home';
+// import Contact from './pages/Contact';
+import Login from './pages/Login';
+import Register from './pages/Register';
+
+
+import DashboardOverview from './pages/dashboard/Overview';
+import DashboardAnalytics from './pages/dashboard/Analytics';
+import DashboardSettings from './pages/dashboard/Settings';
+import DashboardChat from './pages/dashboard/Chat';
+import DashboardEmail from './pages/dashboard/Email';
+import DashboardBilling from './pages/dashboard/Billing';
+import DashboardTeam from './pages/dashboard/Team';
+import OrderCakePage from './pages/OrderCakePage';
+import CheckoutPage from './pages/CheckoutPage';
+import SmallChopsPage from './pages/SmallChopsPage';
+
+
+const App = () => {
+
+  const isAuthenticated = true;
+
+  return (
+    <Routes>
+      <Route exact path="/" element={<Home />} />
+       <Route exact path="/order-cake" element={<OrderCakePage />} />
+        <Route exact path="/checkout" element={<CheckoutPage />} />
+           <Route exact path="/small-chops" element={<SmallChopsPage />} />
+      {/* <Route path="/contact" element={<Contact />} /> */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Register />} />
+      {/* <Route path="/verify-email" element={<VerifyEmail />} />
+  <Route path="/documentation" element={<Documentation />} /> */}
+
+      {/* Dashboard Routes */}
+      <Route path="/dashboard" element={<DashboardOverview />} />
+      <Route path="/dashboard/analytics" element={<DashboardAnalytics />} />
+      <Route path="/dashboard/settings" element={<DashboardSettings />} />
+      <Route path="/dashboard/chat" element={<DashboardChat />} />
+      <Route path="/dashboard/email" element={<DashboardEmail/>} />
+      <Route path="/dashboard/billing" element={<DashboardBilling />} />
+      <Route path="/dashboard/team" element={<DashboardTeam />} />
+
+      {/* 404 Page */}
+      {/* <Route path="*" element={<NotFound />} /> */}
+    </Routes>
+  )
+}
+
+export default App
